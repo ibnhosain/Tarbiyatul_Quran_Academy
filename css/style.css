@@ -2399,6 +2399,10 @@
 .bpX { top: 14px; right: 14px; font-size: 20px !important; }
 .bpPrev { left: 8px; top: 50%; transform: translateY(-50%); }
 .bpNext { right: 8px; top: 50%; transform: translateY(-50%); }
+/* sample lecture slides (Courses page): landscape thumbnails, a wider lightbox */
+.slGrid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); margin-top: 16px; }
+.slGrid .bpThumb img { aspect-ratio: 16 / 9; object-position: center; }
+.bpLight.slMode img { max-width: min(1180px, 100%); }
 @media (max-width: 700px) {
   .bpHead { flex-direction: column; }
   .bpCover { flex-basis: auto; width: 130px; }
@@ -2411,6 +2415,7 @@
   .bpPrev, .bpNext { top: auto !important; bottom: 14px; transform: none !important; }
   .bpPrev { left: calc(50% - 56px); } .bpNext { right: calc(50% - 56px); }
   .bpLight img { max-height: calc(100vh - 150px); }
+  .slGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* ══════════════════════════ BOOKS PAGE — COURSE BUTTONS ══════════════════════════ */

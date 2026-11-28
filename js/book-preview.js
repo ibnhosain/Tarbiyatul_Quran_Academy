@@ -1,4 +1,4 @@
-/* "Look inside our books" — page galleries on books.html / bn/books.html:
+/* "Look inside our books" (books.html) and sample lecture slides (courses.html) — page galleries:
    expand/collapse each gallery, full-size lightbox with prev/next, keyboard and swipe. */
 (function () {
   const light = document.getElementById("bpLight");
@@ -16,6 +16,7 @@
   }
   function open(btn) {
     list = [...btn.closest(".bpBook").querySelectorAll(".bpThumb")];
+    light.classList.toggle("slMode", !!btn.closest(".slGrid"));   // lecture slides are wide
     lastFocus = btn; show(list.indexOf(btn));
     light.hidden = false; document.body.style.overflow = "hidden";
     light.querySelector(".bpX").focus();
